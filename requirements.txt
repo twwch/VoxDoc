@@ -1,0 +1,51 @@
+# Core Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.6
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+
+# Async Support
+aiohttp==3.12.15
+aiofiles==24.1.0
+
+# PDF Parsing
+pypdf
+
+# MinerU (Advanced OCR & Layout Analysis)
+# Note: These may require specific installation steps
+# mineru[full]==2.1.11
+# magic-pdf==1.3.12
+magic-pdf[full]==1.3.12  # Includes all MinerU dependencies
+
+# Audio/Video Transcription
+# Note: For WhisperX to WhisperASR fallback mechanism
+openai-whisper  # OpenAI Whisper model (WhisperASR fallback)
+# git+https://github.com/m-bain/whisperx.git  # Enhanced Whisper with speaker diarization (WhisperX primary)
+# Note: WhisperX requires manual installation: pip install git+https://github.com/m-bain/whisperx.git
+
+# Audio/Video Processing
+ffmpeg-python==0.2.0
+pydub==0.25.1
+# librosa==0.10.2  # Optional, for advanced audio processing
+# soundfile==0.12.1  # Optional
+numpy>=1.24.0
+torch>=2.0.0  # Required by Whisper, install based on system (CPU/GPU)
+
+# Office Document Parsing
+python-docx==1.2.0  # Word documents (.doc, .docx)
+python-pptx==1.0.2  # PowerPoint presentations (.ppt, .pptx)
+pandas==2.3.2  # Excel and CSV file processing
+openpyxl==3.1.5  # Excel file read/write (.xlsx)
+xlrd==2.0.2  # Legacy Excel file reading (.xls)
+
+# Web Content Parsing
+crawl4ai==0.7.4  # Web content extraction with LLM optimization
+playwright==1.55.0  # Browser automation (Crawl4AI dependency)
+beautifulsoup4==4.13.5  # HTML parsing
+
+# Utilities
+python-dotenv==1.0.1  # Environment variable management
+click==8.1.8  # CLI support
+httpx==0.28.1  # HTTP client
+chardet==5.2.0  # Character encoding detection

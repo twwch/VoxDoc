@@ -1,0 +1,22 @@
+include:
+  - project: 'ops/gitlab-cicd-templates'
+    ref: master
+    file: 'python/cicd-template/prepare.yaml'
+  - project: 'ops/gitlab-cicd-templates'
+    ref: master
+    file: 'python/cicd-template/build.yaml'
+
+stages:
+  - build
+
+# fixbug、feature、test分支的镜像打包测试image，SUB_MODULE: 用于设置子模块打包路径，千万不能带/结尾，镜像仓库地址也会引用该变量
+build-test-image:
+  stage: build
+  extends:
+    - .build-test-image
+
+# tag触发(仅master分支)的镜像打包
+build-prod-image:
+  stage: build
+  extends:
+    - .build-prod-image
